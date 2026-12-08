@@ -2,13 +2,13 @@ group 'com.ncgafrica.edge_telemetry_flutter'
 version '1.0'
 
 buildscript {
-    ext.kotlin_version = '1.9.10'
+    ext.kotlin_version = '2.4.20'
     repositories {
         google()
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.1.0'
+        classpath 'com.android.tools.build:gradle:9.3.1'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
     }
 }
@@ -21,19 +21,16 @@ rootProject.allprojects {
 }
 
 apply plugin: 'com.android.library'
-apply plugin: 'kotlin-android'
+// No 'kotlin-android': Flutter 3.44+ / AGP 9 compile Kotlin built in (#138).
 
 android {
     namespace 'com.ncgafrica.edge_telemetry_flutter'
-    compileSdk 34
+    // device_info_plus 12+ (allowed by our range) demands compileSdk >= 36.
+    compileSdk 36
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
-    }
-
-    kotlinOptions {
-        jvmTarget = '1.8'
     }
 
     // API 21, which is what an existing dependency already demanded (#93):
@@ -49,5 +46,11 @@ android {
 
     dependencies {
         implementation "androidx.annotation:annotation:1.7.1"
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_1_8
     }
 }

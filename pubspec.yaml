@@ -14,9 +14,12 @@ false_secrets:
 # resolved this package onto projects that then failed to build. Raising the
 # constraint does not drop support that worked; it stops advertising support
 # that never did.
+# Dart 3.12 / Flutter 3.44 (#138) DOES drop working versions, deliberately: the
+# Android plugin compiles through Flutter's built-in Kotlin, which needs them.
+# Older Flutter keeps resolving the previous release.
 environment:
-  sdk: '>=3.7.0 <4.0.0'
-  flutter: ">=3.29.0"
+  sdk: '>=3.12.0 <4.0.0'
+  flutter: ">=3.44.0"
 
 dependencies:
   flutter:

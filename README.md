@@ -32,8 +32,8 @@ dependencies:
 
 | | Floor |
 |---|---|
-| Dart | `>=3.7.0` |
-| Flutter | `>=3.29.0` |
+| Dart | `>=3.12.0` |
+| Flutter | `>=3.44.0` |
 | Android `minSdkVersion` | **21** |
 | iOS deployment target | **14.0** |
 
@@ -41,8 +41,11 @@ The Dart/Flutter and Android floors **rose in v3.0.0 to match what was already
 being enforced** — `device_info_plus` already demanded Dart 3.7 / Flutter 3.29,
 and `shared_preferences_android` / `path_provider_android` already declared
 `minSdkVersion 21`, so the manifest merger raised every v2 build to 21 while this
-package advertised 19. Nothing that built on v2 loses support. The iOS floor is
-unchanged.
+package advertised 19. The iOS floor is unchanged.
+
+The Dart/Flutter floor **rose again to 3.12 / 3.44** when the Android plugin moved
+to Flutter's built-in Kotlin (#138). That one does drop working versions: on
+older Flutter, pub keeps resolving the previous release.
 
 **Android and iOS only.** On web or desktop, `initialize()` logs one warning and
 disables the SDK: nothing is wired or sent, and every later call is a no-op.

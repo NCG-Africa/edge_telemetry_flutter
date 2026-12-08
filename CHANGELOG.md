@@ -11,6 +11,14 @@
 
 ### Changed
 
+- **Minimum raised to Flutter 3.44 / Dart 3.12 — Android built-in Kotlin
+  (#138).** The plugin no longer applies the Kotlin Gradle Plugin, so a
+  consuming app's build stops printing Flutter's warning ("Future versions of
+  Flutter will fail to build if your app uses plugins that apply KGP"). Kotlin
+  compiles through AGP 9 / Flutter's built-in Kotlin. Apps on Flutter < 3.44
+  keep resolving the previous release. `compileSdk` is 36, which
+  `device_info_plus` 12+ already demands when it resolves.
+
 - **Stable goldens (#135).** The golden test now only dumps raw batches to the
   gitignored `test/raw/`; `scripts/conform.sh` checks them against the catalogue
   and compares their derived shape (event, key, JSON type; no values) with the
