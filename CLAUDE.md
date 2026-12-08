@@ -217,7 +217,7 @@ no cache, two call sites, missing plugin means empty rather than a throw.
 
 ### Native crash capture is pull-only
 
-`ios/Classes/` (Swift, MetricKit — iOS 14 floor) and `android/src/main/kotlin/` (JVM
+`ios/edge_telemetry_flutter/Sources/edge_telemetry_flutter/` (Swift, MetricKit — iOS 14 floor) and `android/src/main/kotlin/` (JVM
 `UncaughtExceptionHandler` + `ApplicationExitInfo` on API 30+) record crashes the dying process could
 never report. Dart calls `drainNativeCrashes()` once on init over the `edge_telemetry/native_crash`
 channel; the payload shape in `lib/src/crash/native_crash_channel.dart` is the contract binding all
@@ -305,7 +305,7 @@ never the SDK's own keys, which are unique per item by design and would be senti
 - Custom profile attributes are auto-prefixed with `user.`.
 - **iOS required-reason APIs — the standing rule.** One is adopted only if an approved
   reason **both** fits our use **and** permits off-device transmission, and the
-  declaration is made in **this package's own** `ios/Resources/PrivacyInfo.xcprivacy`,
+  declaration is made in **this package's own** `ios/edge_telemetry_flutter/Sources/edge_telemetry_flutter/PrivacyInfo.xcprivacy`,
   never inherited from a dependency's. The budget today is **zero**: the accessed-API
   array is empty, and it stays empty unless that two-part test passes. Collected data
   types are declared at the **capability ceiling** — nine, all linked to identity —
