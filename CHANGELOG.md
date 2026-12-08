@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Added
+
+- **iOS Swift Package Manager support (#137).** The plugin ships
+  `ios/edge_telemetry_flutter/Package.swift`, so an app with Flutter's SwiftPM
+  integration on (the default since Flutter 3.44) no longer falls back to
+  CocoaPods for it. CocoaPods keeps working. No minimum Flutter change.
+
 ### Changed
 
 - **Stable goldens (#135).** The golden test now only dumps raw batches to the
